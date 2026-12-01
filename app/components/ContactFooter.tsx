@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, type MouseEvent } from "react";
 
 const contacts = [
   { label: "Email",    value: "kaushtubhamshukla@gmail.com", icon: "✉", href: "mailto:kaushtubhamshukla@gmail.com", accent: "lavender" },
@@ -9,13 +9,16 @@ const contacts = [
 
 function CopyButton({ text }: { text: string }) {
   const [copied, setCopied] = useState(false);
-  const copy = () => {
+  const copy = (e: MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
     navigator.clipboard.writeText(text);
     setCopied(true);
     setTimeout(() => setCopied(false), 1800);
   };
   return (
     <button
+      type="button"
       onClick={copy}
       className="ml-2 text-[10px] font-mono glass px-2.5 py-1 rounded-full text-white/40 hover:text-white transition-colors"
     >

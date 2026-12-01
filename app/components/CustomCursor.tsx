@@ -35,13 +35,18 @@ export default function CustomCursor() {
     const onLeave = () => setHovered(false);
 
     window.addEventListener("mousemove", onMove);
-    document.querySelectorAll("a, button, [data-cursor]").forEach((el) => {
+    const interactiveEls = document.querySelectorAll("a, button, [data-cursor]");
+    interactiveEls.forEach((el) => {
       el.addEventListener("mouseenter", onEnter);
       el.addEventListener("mouseleave", onLeave);
     });
 
     return () => {
       window.removeEventListener("mousemove", onMove);
+      interactiveEls.forEach((el) => {
+        el.removeEventListener("mouseenter", onEnter);
+        el.removeEventListener("mouseleave", onLeave);
+      });
       cancelAnimationFrame(frame);
     };
   }, []);
